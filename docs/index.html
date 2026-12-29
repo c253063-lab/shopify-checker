@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations — Card Checker</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">Operations</div>
+        <div class="brand-sub">Checker suite</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Operations</div>
+    <nav class="nav" id="nav">
+      <a class="nav-item" data-page="dashboard" href="#/dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-page="sites" href="#/sites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 6 4 9s-1.4 6.3-4 9c-2.6-2.7-4-6-4-9s1.4-6.3 4-9z"/></svg>
+        <span>Sites</span>
+        <span class="nav-badge" id="navSites">0</span>
+      </a>
+      <a class="nav-item" data-page="proxies" href="#/proxies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h4M11 16.5h4"/></svg>
+        <span>Proxies</span>
+      </a>
+      <a class="nav-item" data-page="checker" href="#/checker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/></svg>
+        <span>Card Checker</span>
+      </a>
+      <a class="nav-item" data-page="fixcard" href="#/fixcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5M4 20l3.2-.6L19.5 7.1a2.1 2.1 0 000-3l-.6-.6a2.1 2.1 0 00-3 0L3.6 15.8 3 20z"/><path d="M12 6l6 6"/></svg>
+        <span>Fix Card</span>
+      </a>
+      <a class="nav-item" data-page="users" href="#/users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.2-5 6.5-5s5.7 1.5 6.5 5"/><path d="M16 5.5a3 3 0 010 5.5M18.5 15.5c1.6.8 2.6 2.2 3 4.5"/></svg>
+        <span>Users</span>
+      </a>
+      <a class="nav-item" data-page="admins" href="#/admins">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3 8.2-7.5 9.5-4.5-1.3-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+        <span>Admins</span>
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="avatar">AD</div>
+      <div class="side-user">
+        <div class="user-name">admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+      <span class="live-dot" title="Server online"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="crumb" id="crumb">Operations / Card Checker</div>
+        <h1 id="pageTitle">Card Checker</h1>
+      </div>
+      <div class="top-status">
+        <span class="chip chip-teal"><i class="dot"></i><span id="topSites">0 alive sites</span></span>
+        <span class="chip"><i class="dot dot-muted"></i><span id="topProxies">0 proxies</span></span>
+        <span class="clock mono" id="clock">--:--:--</span>
+      </div>
+    </header>
+
+    <div class="pages">
+
+      <!-- ============================== CARD CHECKER ============================== -->
+      <section class="page active" id="page-checker">
+        <div class="checker-grid">
+          <div class="panel input-panel">
+            <div class="panel-head">
+              <div class="panel-title">Card checker</div>
+              <span class="panel-tag" id="gateTag">Shopify</span>
+            </div>
+
+            <div class="field">
+              <div class="ta-wrap">
+                <textarea id="cardsInput" spellcheck="false" placeholder="Cards (cc|mm|yy|cvv, one per line)"></textarea>
+                <button class="ta-upload" id="uploadBtn" type="button" title="Upload a .txt file">Upload .txt</button>
+                <span class="ta-badge" id="aliveBadge">0 alive</span>
+                <input type="file" id="cardsFile" accept=".txt,text/plain" hidden>
+              </div>
+              <div class="field-hint" id="cardsHint">0 valid cards parsed</div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Site</span>
+              <select id="siteSelect"><option value="auto">Auto — random alive site</option></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Proxy</span>
+              <select id="proxySelect"><option value="auto">Auto — random proxy from pool</option></select>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Gate</span>
+                <select id="gateSelect">
+                  <option value="shopify">Shopify Payments</option>
+                  <option value="braintree">Braintree 3DS2</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Amount ($)</span>
+                <select id="amountSelect">
+                  <option value="1-5" selected>Random $1 – $5</option>
+                  <option value="5-10">Random $5 – $10</option>
+                  <option value="10-25">Random $10 – $25</option>
+                  <option value="25-50">Random $25 – $50</option>
+                  <option value="50-100">Random $50 – $100</option>
+                  <option value="100-250">Random $100 – $250</option>
+                  <option value="any">Any amount</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Concurrency (1–25)</span>
+              <input id="concInput" type="number" min="1" max="25" value="8" inputmode="numeric">
+            </label>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="startBtn" type="button">Check cards</button>
+              <button class="btn btn-ghost" id="pauseBtn" type="button" disabled>Pause</button>
+              <button class="btn btn-danger" id="stopBtn" type="button" disabled>Stop</button>
+            </div>
+
+            <div class="progress-top">
+              <span class="spinner" id="progressSpinner"></span>
+              <span id="progressText">Idle — paste cards to start</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+            <div class="stat-row">
+              <span class="stat-chip teal" id="statDone">Done 0/0</span>
+              <span class="stat-chip gold" id="statCharged">Charged 0</span>
+              <span class="stat-chip red" id="statDead">Dead 0</span>
+              <span class="stat-chip" id="statErrors">Errors 0</span>
+            </div>
+          </div>
+
+          <div class="panel results-panel">
+            <div class="results-head">
+              <div class="results-title">Results</div>
+              <div class="results-summary">
+                <span class="pill pill-teal" id="sumLive">Live 0/0</span>
+                <span class="pill pill-green" id="sumAlive">Alive 0</span>
+                <span class="pill pill-red" id="sumDead">Dead 0</span>
+                <span class="pill pill-gray" id="sumErrors">Errors 0</span>
+                <span class="summary-time" id="sumTime"></span>
+              </div>
+            </div>
+
+            <div class="results-tools">
+              <div class="tabs" id="resultTabs">
+                <button class="tab active" data-filter="all" type="button">All (0)</button>
+                <button class="tab" data-filter="alive" type="button">Alive (0)</button>
+                <button class="tab" data-filter="dead" type="button">Dead (0)</button>
+                <button class="tab" data-filter="errors" type="button">Errors (0)</button>
+              </div>
+              <div class="tool-btns">
+                <button class="btn btn-sm" id="clearBtn" type="button">Clear</button>
+                <button class="btn btn-sm" id="dlTxt" type="button">Download .txt</button>
+                <button class="btn btn-sm" id="dlCsv" type="button">Download .csv</button>
+                <button class="btn btn-sm btn-teal" id="copyHits" type="button">Copy hits</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" id="resultsWrap">
+              <table class="rtable">
+                <thead>
+                  <tr>
+                    <th>Card</th><th>Status</th><th>Response</th><th>Site</th>
+                    <th>Price</th><th>Gate</th><th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+              </table>
+              <div class="empty" id="resultsEmpty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/></svg>
+                <div class="empty-title">No results yet</div>
+                <div class="empty-sub">Paste cards on the left and hit Check cards. Results stream in live.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== DASHBOARD ============================== -->
+      <section class="page" id="page-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="k">Sites alive</div>
+            <div class="v teal" id="dSites">0</div>
+            <div class="s" id="dSitesSub">of 0 total</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Working proxies</div>
+            <div class="v" id="dProxies">0</div>
+            <div class="s" id="dProxiesSub">of 0 in pool</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Cards checked</div>
+            <div class="v" id="dChecked">0</div>
+            <div class="s" id="dActive">0 jobs running</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Charged hits</div>
+            <div class="v gold" id="dCharged">0</div>
+            <div class="s" id="dDead">0 dead · 0 errors</div>
+          </div>
+          <div class="stat-card">
+            <div class="k">Hit rate</div>
+            <div class="v" id="dRate">0%</div>
+            <div class="s">charged ÷ checked</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Recent jobs</div>
+            <button class="btn btn-sm btn-primary" id="dashNewCheck" type="button">New check</button>
+          </div>
+          <div class="table-wrap flat">
+            <table class="gtable">
+              <thead>
+                <tr><th>Job</th><th>Started</th><th>Cards</th><th>Charged</th><th>Dead</th><th>Errors</th><th>Time</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="recentJobsBody"></tbody>
+            </table>
+            <div class="empty hidden" id="jobsEmpty">
+              <div class="empty-title">No jobs yet</div>
+              <div class="empty-sub">Run a check from the Card Checker page and it will show up here.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel gap-top">
+          <div class="panel-head"><div class="panel-title">Pipeline at a glance</div></div>
+          <div class="pipeline">
+            <div class="pipe-step">
+              <div class="pipe-num">01</div>
+              <div class="pipe-body"><b>Scan sites</b><span>Probe each storefront for live product variants. Alive sites feed the checker.</span></div>
+              <button class="btn btn-sm" type="button" data-goto="sites">Open Sites</button>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">02</div>
+              <div class="pipe-body"><b>Validate proxies</b><span>Check the pool against ipify. Auto mode rotates through working proxies only.</span></div>
+              <button class="btn btn-sm" type="button" data-goto="proxies">Open Proxies</button>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">03</div>
+              <div class="pipe-body"><b>Run the checker</b><span>Paste cards, pick amount range and concurrency, watch live results and export hits.</span></div>
+              <button class="btn btn-sm btn-primary" type="button" data-goto="checker">Open Checker</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== SITES ============================== -->
+      <section class="page" id="page-sites">
+        <div class="panel">
+          <div class="panel-head wrap">
+            <div>
+              <div class="panel-title">Storefront sites</div>
+              <div class="panel-sub" id="sitesSub">0 sites in the list</div>
+            </div>
+            <div class="tool-btns">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="siteSearch" type="text" placeholder="Search host…" autocomplete="off">
+              </div>
+              <select id="siteFilter" class="compact">
+                <option value="all">All statuses</option>
+                <option value="alive">Alive only</option>
+                <option value="dead">Dead only</option>
+                <option value="unknown">Unscanned</option>
+              </select>
+              <button class="btn btn-sm btn-primary" id="scanBtn" type="button">Scan alive sites</button>
+              <button class="btn btn-sm btn-danger" id="scanStopBtn" type="button" disabled>Stop scan</button>
+            </div>
+          </div>
+
+          <div class="scan-area" id="scanArea">
+            <div class="progress-top">
+              <span class="spinner" id="scanSpinner"></span>
+              <span id="scanText">No scan running — 0 alive of 0 checked</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="scanFill"></div></div>
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-chip" id="sitesTotal">Total 0</span>
+            <span class="stat-chip teal" id="sitesAlive">Alive 0</span>
+            <span class="stat-chip red" id="sitesDead">Dead 0</span>
+            <span class="stat-chip" id="sitesUnknown">Unknown 0</span>
+          </div>
+
+          <div class="table-wrap flat tall">
+            <table class="gtable">
+              <thead>
+                <tr><th>Host</th><th>Status</th><th>Price</th><th>Variants</th><th>Title</th><th>Latency</th><th>Checked</th><th></th></tr>
+              </thead>
+              <tbody id="sitesBody"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button class="btn btn-sm" id="sitesPrev" type="button">← Prev</button>
+            <span class="pager-info" id="sitesPagerInfo">Page 1 of 1</span>
+            <button class="btn btn-sm" id="sitesNext" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PROXIES ============================== -->
+      <section class="page" id="page-proxies">
+        <div class="panel">
+          <div class="panel-head wrap">
+            <div>
+              <div class="panel-title">Proxy pool</div>
+              <div class="panel-sub">One per line: <code>host:port:user:pass</code>, <code>host:port</code> or a full URL. HTTP/HTTPS only.</div>
+            </div>
+            <div class="tool-btns">
+              <button class="btn btn-sm btn-primary" id="validateProxiesBtn" type="button">Validate all</button>
+            </div>
+          </div>
+
+          <div class="proxy-add">
+            <textarea id="proxyInput" spellcheck="false" placeholder="46.225.138.35:36759:user:pass&#10;172.93.105.208:43159:user:pass"></textarea>
+            <button class="btn btn-primary" id="addProxiesBtn" type="button">Add proxies</button>
+          </div>
+
+          <div class="scan-area" id="proxyScanArea">
+            <div class="progress-top">
+              <span class="spinner" id="proxySpinner"></span>
+              <span id="proxyText">Idle</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="proxyFill"></div></div>
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-chip" id="pxTotal">Total 0</span>
+            <span class="stat-chip teal" id="pxWorking">Working 0</span>
+            <span class="stat-chip red" id="pxDead">Dead 0</span>
+            <span class="stat-chip" id="pxUnchecked">Unchecked 0</span>
+          </div>
+
+          <div class="table-wrap flat tall">
+            <table class="gtable">
+              <thead>
+                <tr><th>Proxy</th><th>Status</th><th>Exit IP</th><th>Latency</th><th>Checked</th><th>Note</th><th></th></tr>
+              </thead>
+              <tbody id="proxiesBody"></tbody>
+            </table>
+            <div class="empty hidden" id="proxiesEmpty">
+              <div class="empty-title">Pool is empty</div>
+              <div class="empty-sub">Paste proxies above and add them to the pool.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== FIX CARD ============================== -->
+      <section class="page" id="page-fixcard">
+        <div class="fix-grid">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Fix card formats</div></div>
+            <div class="panel-sub gap-bottom">Paste any mix of separators — spaces, pipes, slashes, commas. Output is normalized to <code>cc|mm|yy|cvv</code> and Luhn-checked.</div>
+            <textarea id="fixInput" class="fix-ta" spellcheck="false" placeholder="4111 1111 1111 1111 12/30 123&#10;5555341244441115|8|2029|456&#10;4447962873948107|04|29|681"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="fixBtn" type="button">Normalize cards</button>
+              <button class="btn btn-ghost" id="fixCopy" type="button">Copy output</button>
+              <button class="btn btn-ghost" id="fixClear" type="button">Clear</button>
+            </div>
+            <div class="fix-stats">
+              <span class="stat-chip teal" id="fixValid">Valid 0</span>
+              <span class="stat-chip gold" id="fixLuhn">Luhn passed 0</span>
+              <span class="stat-chip red" id="fixInvalid">Rejected 0</span>
+            </div>
+            <div class="fix-issues" id="fixIssues"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Normalized output</div></div>
+            <textarea id="fixOutput" class="fix-ta mono" spellcheck="false" readonly placeholder="Output appears here…"></textarea>
+
+            <div class="bin-card" id="binCard">
+              <div class="bin-head">
+                <div class="panel-title small">BIN lookup</div>
+                <span class="bin-prefix mono" id="binPrefix">—</span>
+              </div>
+              <div class="bin-grid">
+                <div><span>Scheme</span><b id="binScheme">—</b></div>
+                <div><span>Type</span><b id="binType">—</b></div>
+                <div><span>Brand</span><b id="binBrand">—</b></div>
+                <div><span>Bank</span><b id="binBank">—</b></div>
+                <div><span>Country</span><b id="binCountry">—</b></div>
+              </div>
+              <div class="bin-note" id="binNote">First valid card's first 6 digits are looked up automatically.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PEOPLE ============================== -->
+      <section class="page" id="page-users">
+        <div class="panel">
+          <div class="panel-head wrap">
+            <div>
+              <div class="panel-title">Users</div>
+              <div class="panel-sub">Operators with access to the checker workspace.</div>
+            </div>
+          </div>
+          <div class="people-add">
+            <input id="userName" type="text" placeholder="Name">
+            <input id="userEmail" type="text" placeholder="Email">
+            <input id="userRole" type="text" placeholder="Role (Operator)">
+            <button class="btn btn-primary" id="addUserBtn" type="button">Add user</button>
+          </div>
+          <div class="table-wrap flat tall">
+            <table class="gtable">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Added</th><th></th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-admins">
+        <div class="panel">
+          <div class="panel-head wrap">
+            <div>
+              <div class="panel-title">Admins</div>
+              <div class="panel-sub">Workspace administrators.</div>
+            </div>
+          </div>
+          <div class="people-add">
+            <input id="adminName" type="text" placeholder="Name">
+            <input id="adminEmail" type="text" placeholder="Email">
+            <input id="adminRole" type="text" placeholder="Role (Administrator)">
+            <button class="btn btn-primary" id="addAdminBtn" type="button">Add admin</button>
+          </div>
+          <div class="table-wrap flat tall">
+            <table class="gtable">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Added</th><th></th></tr></thead>
+              <tbody id="adminsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-title" id="modalTitle">Title</div>
+    <div class="modal-body" id="modalBody">Body</div>
+    <div class="modal-actions"><button class="btn btn-primary" id="modalOk" type="button">OK</button></div>
+  </div>
+</div>
+<script src="./config.js"></script>
+<script src="./demo.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

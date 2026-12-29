@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+server.log
+docs_server.log
+data/*_state.json
